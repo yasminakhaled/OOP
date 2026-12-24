@@ -1,0 +1,91 @@
+//Q4
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        int[] sales = new int[7];
+
+        int sum = 0;
+        int count = 0;
+
+        // Read sales for 7 days
+        for (int i = 0; i < 7; i++) {
+            System.out.println("Enter sales for day " + (i + 1));
+            sales[i] = input.nextInt();
+        }
+
+        // Calculate total and count days greater than 20
+        for (int i = 0; i < 7; i++) {
+
+            sum = sum + sales[i];
+
+            if (sales[i] > 20) {
+                count++;
+            }
+        }
+
+        // Calculate average
+        double average = (double) sum / 7;
+
+        System.out.println("Total sales = " + sum);
+        System.out.println("Days with sales greater than 20 = " + count);
+        System.out.println("Average sales = " + Math.round(average));
+    }
+}
+
+
+//Q5
+import java.util.Scanner;
+
+public class Main {
+
+    public static boolean isStrong(String pw) {
+
+        if (pw.length() >= 6 &&
+            Character.isUpperCase(pw.charAt(0)) &&
+            pw.indexOf('@') != -1) {
+
+            return true;
+        }
+
+        return false;
+    }
+
+    public static String mask(String pw) {
+
+        String masked = "" + pw.charAt(0);
+
+        for (int i = 1; i < pw.length(); i++) {
+            masked = masked.concat("*");
+        }
+
+        return masked;
+    }
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        String[] passwords = new String[4];
+
+        for (int i = 0; i < 4; i++) {
+            System.out.println("Enter password " + (i + 1));
+            passwords[i] = input.nextLine();
+        }
+
+        for (int i = 0; i < 4; i++) {
+
+            if (isStrong(passwords[i])) {
+                System.out.println("Strong");
+            }
+            else {
+                System.out.println("Weak");
+            }
+
+            System.out.println("Masked password: " + mask(passwords[i]));
+        }
+    }
+}
