@@ -1,0 +1,26 @@
+//Q2
+//cashregisterclass
+import java.util.Scanner;
+
+class CashRegister {
+
+    private int itemCount;
+    private double totalPrice;
+
+    // Unparameterized constructor
+    public CashRegister() {
+        itemCount = 0;
+        totalPrice = 0;
+    }
+
+    // Parameterized constructor
+    public CashRegister(int itemCount, double totalPrice) {
+        this.itemCount = itemCount;
+        this.totalPrice = totalPrice;
+    }
+
+    // Add item
+    public void addItem(double price) {
+        itemCount++;
+        totalPrice += price;
+    }
