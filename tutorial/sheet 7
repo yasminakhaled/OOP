@@ -1,0 +1,109 @@
+//Q3
+//bookclass
+class Book {
+
+    private String title;
+    private String author;
+    private double price;
+
+    // Unparameterized constructor
+    public Book() {
+        title = "";
+        author = "";
+        price = 0;
+    }
+
+    // Parameterized constructor
+    public Book(String title, String author, double price) {
+        this.title = title;
+        this.author = author;
+        this.price = price;
+    }
+
+    // Apply discount
+    public void applyDiscount(double percentage) {
+        price = price - (price * percentage / 100);
+    }
+
+    // Check if expensive
+    public boolean isExpensive() {
+        return price > 500;
+    }
+
+    // Accessor methods (Getters)
+    public String getTitle() {
+        return title;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+}
+
+//main 
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        // Read number of books
+        System.out.println("Enter number of books:");
+        int n = input.nextInt();
+        input.nextLine();
+
+        // Create array of objects
+        Book[] books = new Book[n];
+
+        // Read information of each book
+        for (int i = 0; i < n; i++) {
+
+            System.out.println("Enter title:");
+            String title = input.nextLine();
+
+            System.out.println("Enter author:");
+            String author = input.nextLine();
+
+            System.out.println("Enter price:");
+            double price = input.nextDouble();
+            input.nextLine();
+
+            books[i] = new Book(title, author, price);
+        }
+
+        // Select book index
+        System.out.println("Enter book index for discount:");
+        int index = input.nextInt();
+
+        // Enter discount percentage
+        System.out.println("Enter discount percentage:");
+        double discount = input.nextDouble();
+
+        // Apply discount to selected book
+        books[index].applyDiscount(discount);
+
+        // Display all books
+        System.out.println("Book Information:");
+
+        for (int i = 0; i < n; i++) {
+
+            System.out.println("Title: " + books[i].getTitle());
+            System.out.println("Author: " + books[i].getAuthor());
+            System.out.println("Price: " + books[i].getPrice());
+
+            if (books[i].isExpensive()) {
+                System.out.println("Expensive: Yes");
+            }
+            else {
+                System.out.println("Expensive: No");
+            }
+
+            System.out.println("----------------");
+        }
+    }
+}
