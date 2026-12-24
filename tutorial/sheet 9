@@ -1,0 +1,77 @@
+//Q3
+//employeeclass
+
+class Employee {
+
+    protected String name;
+    protected double salary;
+
+    // Constructor
+    public Employee(String name, double salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+
+    // Display information
+    protected void displayInfo() {
+        System.out.println("Name: " + name);
+        System.out.println("Salary: " + salary);
+    }
+}
+
+//managerclass
+
+class Manager extends Employee {
+
+    private String department;
+
+    // Constructor
+    public Manager(String name, double salary,
+                   String department) {
+
+        super(name, salary);
+        this.department = department;
+    }
+
+    // Overriding
+    @Override
+    public void displayInfo() {
+
+        super.displayInfo();
+
+        System.out.println("Department: " + department);
+    }
+
+    // Getter
+    public String getDepartment() {
+        return department;
+    }
+}
+
+//main
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        // 1. Parent reference = Child object
+        Employee e1 = new Manager(
+            "Salma", 15000, "IT"
+        );
+
+        // 2. Runtime polymorphism
+        e1.displayInfo();
+
+        // 3. Check if e1 is a Manager
+        if (e1 instanceof Manager) {
+
+            // 4. Downcasting
+            Manager m1 = (Manager) e1;
+
+            // 5. Call Manager method
+            System.out.println(
+                "Department: " + m1.getDepartment()
+            );
+        }
+    }
+}
