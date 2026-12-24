@@ -1,0 +1,53 @@
+//Q3
+* To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+
+
+package javaapplication170;
+
+public class main {
+
+    public static double cylinderVolume(double dValue, double hValue) {
+        double r = dValue / 2;
+        return Math.PI * r * r * hValue;
+    }
+
+    public static void main(String[] args) {
+        double diameter = 10;
+        double height = 5;
+
+        double volume = cylinderVolume(diameter, height);
+
+        System.out.println("Cylinder volume = " + volume);
+    }
+}
+//Q4
+package javaapplication171;
+
+
+public class JavaApplication171 {
+
+    /**
+     * @param args the command line arguments
+     */
+     public static String extractDomain( String email){
+         email=email.trim();
+         
+         int at=email.indexOf('@');
+         if ( at== -1){
+             return "invalid email";  
+         }
+         String domain=email.substring(at+1);
+         {
+         return domain.tolowerCase();
+         }
+         
+    }
+    public static void main(String[] args) {
+       
+    }
+    
+}
